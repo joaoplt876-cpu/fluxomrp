@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FluxoMRP · Planejamento de materiais para pequenas indústrias</title>
+  <meta name="description" content="Micro SaaS de MRP: transforma o plano mestre de produção em ordens de compra e de produção, semana a semana.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div id="app"><p class="carregando">Carregando…</p></div>
+  <div id="modal" class="modal oculto" role="dialog" aria-modal="true"></div>
+  <div id="toast" class="toast oculto" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="db.js"></script>
+  <script src="mrp.js"></script>
+  <script src="exemplos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
