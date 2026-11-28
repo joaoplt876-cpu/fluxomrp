@@ -77,37 +77,85 @@
 
   /* ---------- tela inicial (identidade e proposta de valor) ---------- */
   function telaInicio() {
+    const ic = {
+      problema: '<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/>',
+      publico: '<path d="M3 21V9l6 4V9l6 4V5l6 4v12z"/><path d="M7 17h2M13 17h2"/>',
+      faz: '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5M12 12l6 5"/>',
+    };
     return `
-    <header class="topo publico"><div class="marca">${logo()}<span>${NOME}</span></div>
+    <header class="topo publico"><div class="marca">${logo()}<span>Fluxo<em>MRP</em></span></div>
       <nav><a class="btn sec" href="#/entrar">Entrar</a><a class="btn" href="#/criar">Criar conta grátis</a></nav></header>
     <main class="landing">
       <section class="hero">
-        <h1>Do plano mestre às ordens de compra e de produção, sem planilha solta.</h1>
-        <p class="lead">${NOME} é um micro SaaS de MRP para pequenas e médias indústrias. Você cadastra os itens, a estrutura do produto, a demanda e os recebimentos já programados. O sistema diz o que comprar, o que produzir, quanto e em que semana liberar cada ordem.</p>
-        <div class="acoes"><a class="btn grande" href="#/criar">Começar agora</a><a class="btn sec grande" href="#/entrar">Já tenho conta</a></div>
+        <div>
+          <span class="selo-topo"><i></i>MRP · lote a lote · multinível</span>
+          <h1>Do plano mestre às <em>ordens planejadas</em>, sem planilha solta.</h1>
+          <p class="lead">${NOME} é um micro SaaS de MRP para pequenas e médias indústrias. Você cadastra os itens, a estrutura do produto, a demanda e os recebimentos já programados. O sistema diz o que comprar, o que produzir, quanto e em que semana liberar cada ordem.</p>
+          <div class="acoes"><a class="btn grande" href="#/criar">Começar agora</a><a class="btn sec grande" href="#/entrar">Já tenho conta</a></div>
+          <p class="formula-hero"><i>NL</i>(<i>t</i>) <span class="op">=</span> máx(0 ; <i>ES</i> <span class="op">−</span> <i>Disp</i>(<i>t</i>)) &nbsp;·&nbsp; <i>LOP</i>(<i>t</i> <span class="op">−</span> <i>LT</i>) <span class="op">=</span> <i>ROP</i>(<i>t</i>)</p>
+        </div>
+        <div class="palco">${ilustracao()}</div>
+      </section>
+      <section class="numeros">
+        <div><b>3+</b><span>níveis de estrutura (BOM)</span></div>
+        <div><b>6</b><span>linhas no registro MRP</span></div>
+        <div><b>4</b><span>políticas de lote</span></div>
+        <div><b>1</b><span>clique para o plano completo</span></div>
       </section>
       <section class="tres">
-        <div class="cartao"><h3>O problema</h3><p>Ora falta um componente na linha de montagem, ora sobra material parado no almoxarifado. O planejamento em planilhas soltas não liga a demanda dos produtos às compras de componentes.</p></div>
-        <div class="cartao"><h3>Para quem</h3><p>Pequenas e médias indústrias que fabricam ou montam produtos com vários níveis de componentes e que ainda planejam materiais à mão.</p></div>
-        <div class="cartao"><h3>O que faz</h3><p>Explode a demanda pela estrutura do produto, desconta estoques e recebimentos, respeita o estoque de segurança e defasa cada ordem pelo lead time. Avisa quando uma ordem já deveria ter sido liberada.</p></div>
+        <div class="cartao"><div class="icone"><svg viewBox="0 0 24 24">${ic.problema}</svg></div><h3>O problema</h3><p class="pequeno">Ora falta um componente na linha de montagem, ora sobra material parado no almoxarifado. O planejamento em planilhas soltas não liga a demanda dos produtos às compras de componentes.</p></div>
+        <div class="cartao"><div class="icone"><svg viewBox="0 0 24 24">${ic.publico}</svg></div><h3>Para quem</h3><p class="pequeno">Pequenas e médias indústrias que fabricam ou montam produtos com vários níveis de componentes e que ainda planejam materiais à mão.</p></div>
+        <div class="cartao"><div class="icone"><svg viewBox="0 0 24 24">${ic.faz}</svg></div><h3>O que faz</h3><p class="pequeno">Explode a demanda pela estrutura do produto, desconta estoques e recebimentos, respeita o estoque de segurança e defasa cada ordem pelo lead time. Avisa quando uma ordem já deveria ter sido liberada.</p></div>
       </section>
       <section class="passos">
         <h2>Como funciona</h2>
-        <ol>
-          <li><b>Itens</b>: código, origem (fabricado ou comprado), estoque inicial, lead time, estoque de segurança e política de lote.</li>
-          <li><b>Estrutura (BOM)</b>: quanto de cada filho vai em uma unidade do pai, em quantos níveis forem necessários.</li>
-          <li><b>MPS e recebimentos</b>: a demanda do produto final semana a semana e as ordens já emitidas.</li>
-          <li><b>Rodar MRP</b>: o registro de seis linhas de cada item, a lista consolidada de ordens e os alertas de atraso.</li>
-        </ol>
+        <div class="fluxo">
+          <div><b>Itens</b><span>Origem, estoque inicial, lead time, estoque de segurança e política de lote.</span></div>
+          <div><b>Estrutura (BOM)</b><span>Quanto de cada filho vai em uma unidade do pai, em quantos níveis forem necessários.</span></div>
+          <div><b>MPS e recebimentos</b><span>A demanda do produto final semana a semana e as ordens já emitidas.</span></div>
+          <div><b>Rodar MRP</b><span>Registro de seis linhas por item, lista de ordens e alertas de atraso.</span></div>
+        </div>
       </section>
     </main>
     <footer class="rodape">${NOME} · Trabalho da disciplina PRO3402 Gestão de Sistemas de Produção I · UFRN</footer>`;
   }
 
+  /* Ilustração animada: a liberação do produto final desce pela BOM e vira ordens no tempo. */
+  function ilustracao() {
+    const no = (x, y, t, cls, d) => `<g class="no-i ${cls} ${d}"><rect x="${x - 40}" y="${y - 13}" width="80" height="26" rx="7"/><text x="${x}" y="${y + 4}" text-anchor="middle">${t}</text></g>`;
+    const semanas = [1, 2, 3, 4, 5, 6, 7, 8].map((s, i) => `<text class="sem" x="${84 + i * 34}" y="356" text-anchor="middle">S${s}</text>`).join('');
+    const ordem = (y, x, w, cls, o, rot) => `<text class="rotulo" x="16" y="${y + 9}">${rot}</text><rect class="ordem ${cls} ${o}" x="${x}" y="${y}" width="${w}" height="12" rx="4"/>`;
+    return `<svg class="ilu" viewBox="0 0 360 370" role="img" aria-label="Ilustração: estrutura do produto explodindo em ordens planejadas por semana">
+      <defs><linearGradient id="gradVerdeH" x1="0" x2="1"><stop offset="0" stop-color="#6fdc9f"/><stop offset="1" stop-color="#1f7a4d"/></linearGradient></defs>
+      <path class="aresta" d="M180 44 V70 H90 V92 M180 70 H270 V92 M90 118 V140 H50 V160 M90 140 H130 V160 M270 118 V160"/>
+      <path class="pulso" d="M180 44 V70 H90 V92 M90 118 V140 H50 V160"/>
+      <path class="pulso p2" d="M180 44 V70 H270 V92 M270 118 V160"/>
+      <path class="pulso p3" d="M90 118 V140 H130 V160"/>
+      ${no(180, 31, 'TRA-000', 'raiz', '')}
+      ${no(90, 105, 'MIN-400', '', 'd1')}${no(270, 105, 'CAP-500', '', 'd1')}
+      ${no(50, 173, 'MIN-410', '', 'd2')}${no(130, 173, 'MIN-420', 'comp', 'd2')}${no(270, 173, 'CAP-510', 'comp', 'd3')}
+      <text class="rotulo" x="16" y="222">ORDENS PLANEJADAS</text>
+      <line class="eixo-t" x1="66" y1="340" x2="344" y2="340"/>
+      ${ordem(236, 101, 34, 'fin', '', 'TRA')}
+      ${ordem(258, 67, 68, 'prod', 'o2', 'MIN')}
+      ${ordem(280, 67, 34, 'prod', 'o3', 'CAP')}
+      ${ordem(302, 67, 102, 'comp', 'o4', 'BOT')}
+      ${ordem(324, 67, 68, 'comp', 'o5', 'TEC')}
+      <line class="agora" x1="67" y1="230" x2="67" y2="342"/>
+      ${semanas}
+    </svg>`;
+  }
+
   function telaLogin(criar) {
     return `
-    <header class="topo publico"><a class="marca" href="#/inicio">${logo()}<span>${NOME}</span></a></header>
+    <header class="topo publico"><a class="marca" href="#/inicio">${logo()}<span>Fluxo<em>MRP</em></span></a></header>
     <main class="login">
+      <div class="login-lado">
+        <span class="selo-topo"><i></i>Planejamento de materiais</span>
+        <h2>Cada número do plano, com a conta que o gerou.</h2>
+        <p>Clique em qualquer célula do registro MRP para ver a fórmula aplicada, com os valores daquela semana.</p>
+        <div class="palco">${ilustracao()}</div>
+      </div>
       <form class="cartao" id="form-login">
         <h2>${criar ? 'Criar conta' : 'Entrar'}</h2>
         <label>E-mail<input type="email" name="email" required autocomplete="username"></label>
@@ -124,13 +172,13 @@
     const menu = [['painel', 'Painel'], ['itens', 'Itens'], ['bom', 'Estrutura (BOM)'], ['mps', 'MPS'], ['rp', 'Recebimentos'], ['mrp', 'Rodar MRP'], ['ordens', 'Ordens'], ['ajuda', 'Como usar']];
     const nAtraso = S.resultado ? new Set(S.resultado.atrasos.map(a => a.item)).size : 0;
     return `
-    <header class="topo"><a class="marca" href="#/painel">${logo()}<span>${NOME}</span></a>
+    <header class="topo"><a class="marca" href="#/painel">${logo()}<span>Fluxo<em>MRP</em></span></a>
       <div class="usuario"><span class="empresa">${esc(S.dados.config.empresa || '')}</span><span class="email">${esc(S.usuario.email)}</span>
       <button class="btn sec peq" data-acao="sair">Sair</button></div></header>
     <nav class="menu">${menu.map(([k, t]) => `<a href="#/${k}" class="${k === r ? 'ativo' : ''}">${t}${k === 'mrp' && nAtraso ? ` <span class="selo">${nAtraso}</span>` : ''}</a>`).join('')}</nav>
     <main class="conteudo">${conteudo}</main>`;
   }
-  const logo = () => `<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="13" y="3" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="22" y="14" width="6" height="6" rx="1.5"/><rect x="13" y="24" width="6" height="6" rx="1.5"/><path d="M16 9v4M16 13H7v1M16 13h9v1M7 20v2h9v2M25 20v2h-9" fill="none" stroke-width="1.6"/></svg>`;
+  const logo = () => `<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="gradVerde" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fdc9f"/><stop offset="1" stop-color="#1f7a4d"/></linearGradient></defs><path class="l" d="M16 9v4M16 13H7v1M16 13h9v1M7 20v2h9v2M25 20v2h-9"/><rect class="n n0" x="12.5" y="2.5" width="7" height="7" rx="2"/><rect class="n" x="3.5" y="14" width="7" height="6" rx="2"/><rect class="n" x="21.5" y="14" width="7" height="6" rx="2"/><rect class="n" x="12.5" y="24" width="7" height="6" rx="2"/></svg>`;
 
   /* ---------- painel ---------- */
   function telaPainel() {
