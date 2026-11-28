@@ -17,11 +17,11 @@ estoque de segurança, lead time e política de lote.
 | `app.js` | Telas: início, login, painel, cadastros, registros MRP, ordens, ajuda |
 | `mrp.js` | **Motor de cálculo do MRP** (fórmulas da Seção 6.2 do enunciado) |
 | `db.js` | Login e banco de dados (Supabase); modo local para testes |
-| `exemplos.js` | Cenários do botão "Carregar exemplo": BetaTech (viável e original) e luminária |
+| `exemplos.js` | Exemplo do botão "Carregar exemplo": BetaTech · Traje Doutor Destino |
 | `config.js` | URL e chave pública do Supabase |
 | `supabase/schema.sql` | Tabelas, chaves e regras de acesso por usuário (RLS) |
-| `testes/teste_motor.js` | Testes automáticos: luminária (Seção 6.3) e planilha BetaTech |
-| `gabarito_planilha.json` | Valores extraídos da planilha de validação (cenários 1 e 2) |
+| `testes/teste_motor.js` | Testes automáticos: luminária da Seção 6.3 (`testes/luminaria.js`) e planilha BetaTech |
+| `gabarito_planilha.json` | Valores extraídos da planilha de validação (BetaTech · Traje Doutor Destino) |
 
 ## Lógica (lote a lote)
 

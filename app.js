@@ -166,11 +166,9 @@
         </form></section>
     </div>
     <section class="cartao"><h2>Carregar exemplo</h2>
-      <p class="pequeno">Substitui todos os dados desta conta pelo cenário escolhido.</p>
+      <p class="pequeno">Substitui todos os dados desta conta pelo exemplo do traje do Doutor Destino (15 itens, plano viável).</p>
       <div class="exemplos">
-        <button class="btn sec" data-acao="exemplo" data-ex="betatech">BetaTech · Traje completo (plano viável)</button>
-        <button class="btn sec" data-acao="exemplo" data-ex="betatechOriginal">BetaTech · estoques originais (com alertas)</button>
-        <button class="btn sec" data-acao="exemplo" data-ex="luminaria">Luminária do enunciado (Seção 6.3)</button>
+        <button class="btn sec" data-acao="exemplo" data-ex="betatech">BetaTech · Traje Doutor Destino</button>
         <button class="btn sec perigo-txt" data-acao="limpar">Apagar todos os dados</button>
       </div></section>`;
   }
@@ -504,7 +502,7 @@
       await executar(() => DB.substituirTudo({
         itens: ex.itens.map(i => ({ ...i })), estrutura: ex.bom.map(x => ({ ...x })),
         mps: ex.mps.map(x => ({ ...x })), recebimentos: ex.rp.map(x => ({ ...x })),
-        config: { horizonte: ex.horizonte, empresa: S.dados.config.empresa || (b.dataset.ex.startsWith('betatech') ? 'BetaTech Industrial' : '') },
+        config: { horizonte: ex.horizonte, empresa: S.dados.config.empresa || 'BetaTech Industrial' },
       }), 'Exemplo carregado.');
       S.itemMRP = '__todos';
     }

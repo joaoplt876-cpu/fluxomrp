@@ -3,6 +3,7 @@
 const path = require('path');
 const { calcularMRP, tamanhoLote } = require('../mrp.js');
 const EX = require('../exemplos.js');
+const luminaria = require('./luminaria.js');
 const gabarito = require('../gabarito_planilha.json');
 
 let falhas = 0, ok = 0;
@@ -15,7 +16,7 @@ const reg = (r, c) => r.registros.find(x => x.item === c);
 const _ = 0; // "–" nas tabelas do enunciado
 
 // 1) Luminária: tabelas da Seção 6.3 do enunciado (semana 0 só existe no EP)
-const lum = calcularMRP(EX.luminaria);
+const lum = calcularMRP(luminaria);
 const esperadoLum = {
   'LUM-01': { NB: [_,_,_,_,20,_,30,_,25], RP: [_,_,_,_,_,_,_,_,_], EP: [10,10,10,10,0,0,0,0,0],
               NL: [_,_,_,_,10,_,30,_,25], ROP: [_,_,_,_,10,_,30,_,25], LOP: [_,_,_,10,_,30,_,25,_] },
@@ -40,20 +41,23 @@ igual('luminária lista de ordens', listaLum, [
   ['LUM-01', 'Produção', 25, 7, 8],
 ]);
 
-// 2) BetaTech, cenários 2 (EI corrigido) e 1 (EI original): planilha BetaTech_MRP_validacao.xlsx
-for (const [cen, dados] of [['cen2', EX.betatech], ['cen1', EX.betatechOriginal]]) {
-  const r = calcularMRP(dados);
-  for (const [c, linhas] of Object.entries(gabarito[cen])) {
+// 2) BetaTech · Traje Doutor Destino: planilha BetaTech_MRP_validacao.xlsx
+{
+  const r = calcularMRP(EX.betatech);
+  for (const [c, linhas] of Object.entries(gabarito)) {
     const R = reg(r, c);
-    for (const l of ['NB', 'RP', 'EP', 'NL', 'ROP', 'LOP']) igual(`BetaTech ${cen} ${c} ${l}`, R[l], linhas[l]);
-    igual(`BetaTech ${cen} ${c} atraso`, R.atraso, linhas.ATRASO);
+    for (const l of ['NB', 'RP', 'EP', 'NL', 'ROP', 'LOP']) igual(`BetaTech ${c} ${l}`, R[l], linhas[l]);
+    igual(`BetaTech ${c} atraso`, R.atraso, linhas.ATRASO);
   }
-  if (cen === 'cen2') {
-    igual('BetaTech cen2: 69 ordens', r.ordens.length, 69);
-    igual('BetaTech cen2: nenhum alerta', r.atrasos.length, 0);
-  } else {
-    igual('BetaTech cen1: alertas em 10 itens', new Set(r.atrasos.map(a => a.item)).size, 10);
-  }
+  igual('BetaTech: 69 ordens', r.ordens.length, 69);
+  igual('BetaTech: plano viável, nenhum alerta', r.atrasos.length, 0);
+}
+
+// Alerta de atraso: demanda na semana 1 sem estoque obriga liberação na semana 0
+{
+  const r = calcularMRP({ horizonte: 4, itens: [{ codigo: 'X', nome: 'X', origem: 'fabricado', ei: 0, lt: 1, es: 0 }],
+    mps: [{ item: 'X', semana: 1, qtd: 7 }] });
+  igual('alerta de atraso', r.atrasos, [{ item: 'X', nome: 'X', semanaLiberacao: 0, semanaRecebimento: 1, qtd: 7 }]);
 }
 
 // 3) Diferenciais: item comum a dois pais (low-level coding) e políticas de lote
