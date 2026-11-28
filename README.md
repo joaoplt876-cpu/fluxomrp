@@ -1,6 +1,8 @@
 # FluxoMRP · micro SaaS de MRP
 
 Aplicação web de Planejamento das Necessidades de Materiais (MRP) para pequenas e médias indústrias.
+**Link:** https://joaoplt876-cpu.github.io/fluxomrp/
+
 Trabalho da Unidade III de PRO3402 Gestão de Sistemas de Produção I (UFRN).
 
 O sistema transforma o MPS do produto final em ordens planejadas de produção e de compra, semana a semana,
