@@ -41,7 +41,7 @@ igual('luminária lista de ordens', listaLum, [
   ['LUM-01', 'Produção', 25, 7, 8],
 ]);
 
-// 2) BetaTech · Traje Doutor Destino: planilha BetaTech_MRP_validacao.xlsx
+// 2) BetaTech · Traje Doutor Destino: planilha BetaTech_MRP_planilha.xlsx (pasta documentacao)
 {
   const r = calcularMRP(EX.betatech);
   for (const [c, linhas] of Object.entries(gabarito)) {
