@@ -254,7 +254,7 @@ button.v.sel .zero { color: #06140c; }
 .no small { display: block; color: var(--suave); font-size: .8rem; }
 .formulas {
   background: #0b1013; border: 1px solid var(--linha); padding: 1rem 1.1rem; border-radius: var(--raio-p);
-  overflow-x: auto; font: 1rem/1.7 var(--serif); color: #d9e7ec;
+  overflow-x: auto; font: .98rem/1.7 var(--mono); color: #d9e7ec;
 }
 
 /* ---------- tela inicial ---------- */
@@ -376,3 +376,13 @@ button.v.sel .zero { color: #06140c; }
   button.v { padding: 0; }
   .grafico .linha-ep { animation: none; stroke-dashoffset: 0; filter: none; }
 }
+
+/* ---------- guia do usuário (PDF) ---------- */
+.link-guia { align-self: center; margin-right: .4rem; color: var(--suave); font-weight: 600; text-decoration: none; font-size: .92rem; }
+.link-guia:hover { color: var(--verde); }
+.guia-hero { margin-top: 1rem; }
+.menu .menu-guia { margin-left: auto; color: var(--verde); border-color: rgba(76, 194, 131, .3); }
+.menu .menu-guia:hover { background: var(--verde-claro); color: #eafff3; }
+.guia-cartao { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; border-color: rgba(76, 194, 131, .35); }
+.guia-cartao > div:first-child { flex: 1 1 380px; }
+@media (max-width: 900px) { .link-guia { display: none; } .menu .menu-guia { margin-left: 0; } }

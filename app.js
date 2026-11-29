@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   const NOME = 'FluxoMRP';
+  const GUIA = 'docs/FluxoMRP_guia_do_usuario.pdf';
   const $app = document.getElementById('app');
   const S = { usuario: null, dados: null, resultado: null, erroMRP: null, itemMRP: '__todos', filtroOrdens: 'todas', edicao: null };
   const LINHAS = [
@@ -84,7 +85,7 @@
     };
     return `
     <header class="topo publico"><div class="marca">${logo()}<span>Fluxo<em>MRP</em></span></div>
-      <nav><a class="btn sec" href="#/entrar">Entrar</a><a class="btn" href="#/criar">Criar conta grátis</a></nav></header>
+      <nav><a class="link-guia" href="${GUIA}" target="_blank" rel="noopener">Guia do usuário (PDF)</a><a class="btn sec" href="#/entrar">Entrar</a><a class="btn" href="#/criar">Criar conta grátis</a></nav></header>
     <main class="landing">
       <section class="hero">
         <div>
@@ -92,6 +93,7 @@
           <h1>Do plano mestre às <em>ordens planejadas</em>, sem planilha solta.</h1>
           <p class="lead">${NOME} é um micro SaaS de MRP para pequenas e médias indústrias. Você cadastra os itens, a estrutura do produto, a demanda e os recebimentos já programados. O sistema diz o que comprar, o que produzir, quanto e em que semana liberar cada ordem.</p>
           <div class="acoes"><a class="btn grande" href="#/criar">Começar agora</a><a class="btn sec grande" href="#/entrar">Já tenho conta</a></div>
+          <p class="pequeno guia-hero">Primeira vez com MRP? Leia o <a href="${GUIA}" target="_blank" rel="noopener">guia do usuário ilustrado (PDF, 16 páginas)</a>.</p>
           <p class="formula-hero"><i>NL</i>(<i>t</i>) <span class="op">=</span> máx(0 ; <i>ES</i> <span class="op">−</span> <i>Disp</i>(<i>t</i>)) &nbsp;·&nbsp; <i>LOP</i>(<i>t</i> <span class="op">−</span> <i>LT</i>) <span class="op">=</span> <i>ROP</i>(<i>t</i>)</p>
         </div>
         <div class="palco">${ilustracao()}</div>
@@ -153,7 +155,7 @@
       <div class="login-lado">
         <span class="selo-topo"><i></i>Planejamento de materiais</span>
         <h2>Cada número do plano, com a conta que o gerou.</h2>
-        <p>Clique em qualquer célula do registro MRP para ver a fórmula aplicada, com os valores daquela semana.</p>
+        <p>Clique em qualquer célula do registro MRP para ver a fórmula aplicada, com os valores daquela semana. Dúvidas? Veja o <a href="${GUIA}" target="_blank" rel="noopener">guia do usuário (PDF)</a>.</p>
         <div class="palco">${ilustracao()}</div>
       </div>
       <form class="cartao" id="form-login">
@@ -175,7 +177,7 @@
     <header class="topo"><a class="marca" href="#/painel">${logo()}<span>Fluxo<em>MRP</em></span></a>
       <div class="usuario"><span class="empresa">${esc(S.dados.config.empresa || '')}</span><span class="email">${esc(S.usuario.email)}</span>
       <button class="btn sec peq" data-acao="sair">Sair</button></div></header>
-    <nav class="menu">${menu.map(([k, t]) => `<a href="#/${k}" class="${k === r ? 'ativo' : ''}">${t}${k === 'mrp' && nAtraso ? ` <span class="selo">${nAtraso}</span>` : ''}</a>`).join('')}</nav>
+    <nav class="menu">${menu.map(([k, t]) => `<a href="#/${k}" class="${k === r ? 'ativo' : ''}">${t}${k === 'mrp' && nAtraso ? ` <span class="selo">${nAtraso}</span>` : ''}</a>`).join('')}<a href="${GUIA}" target="_blank" rel="noopener" class="menu-guia">Guia (PDF) ↗</a></nav>
     <main class="conteudo">${conteudo}</main>`;
   }
   const logo = () => `<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="gradVerde" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fdc9f"/><stop offset="1" stop-color="#1f7a4d"/></linearGradient></defs><path class="l" d="M16 9v4M16 13H7v1M16 13h9v1M7 20v2h9v2M25 20v2h-9"/><rect class="n n0" x="12.5" y="2.5" width="7" height="7" rx="2"/><rect class="n" x="3.5" y="14" width="7" height="6" rx="2"/><rect class="n" x="21.5" y="14" width="7" height="6" rx="2"/><rect class="n" x="12.5" y="24" width="7" height="6" rx="2"/></svg>`;
@@ -452,6 +454,9 @@
   /* ---------- ajuda / tutorial ---------- */
   function telaAjuda() {
     return `<h1>Como usar</h1>
+    <section class="cartao guia-cartao"><div><h2>Guia do usuário ilustrado</h2>
+      <p class="pequeno">16 páginas com o MRP explicado de forma simples, os termos, uma conta passo a passo e cada tela do sistema, usando o exemplo BetaTech · Traje Doutor Destino.</p></div>
+      <div class="acoes"><a class="btn" href="${GUIA}" target="_blank" rel="noopener">Abrir o guia (PDF)</a><a class="btn sec" href="${GUIA}" download>Baixar</a></div></section>
     <section class="cartao"><h2>Passo a passo</h2><ol>
       <li>No <a href="#/painel">Painel</a>, defina o horizonte (semanas) ou carregue um exemplo para ver o sistema funcionando.</li>
       <li>Em <a href="#/itens">Itens</a>, cadastre o produto final, os subconjuntos e os componentes com estoque inicial (EI), lead time (LT), estoque de segurança (ES) e política de lote.</li>
