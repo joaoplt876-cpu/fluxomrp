@@ -14,12 +14,10 @@ estoque de segurança, lead time e política de lote.
 | Arquivo | O que faz |
 |---|---|
 | `index.html`, `style.css` | Página única e visual (responsivo, com impressão em PDF) |
-| `app.js` | Telas: início, login, painel, cadastros, registros MRP, ordens, ajuda |
+| `app.js` | Telas: início, painel, cadastros, registros MRP, ordens, ajuda |
 | `mrp.js` | **Motor de cálculo do MRP** (fórmulas da Seção 6.2 do enunciado) |
-| `db.js` | Login e banco de dados (Supabase); modo local para testes |
+| `db.js` | Dados no navegador (localStorage), sem login e sem senha |
 | `exemplos.js` | Exemplo do botão "Carregar exemplo": BetaTech · Traje Doutor Destino |
-| `config.js` | URL e chave pública do Supabase |
-| `supabase/schema.sql` | Tabelas, chaves e regras de acesso por usuário (RLS) |
 | `testes/teste_motor.js` | Testes automáticos: luminária da Seção 6.3 (`testes/luminaria.js`) e planilha BetaTech |
 | `gabarito_planilha.json` | Valores extraídos da planilha de validação (BetaTech · Traje Doutor Destino) |
 
@@ -44,8 +42,11 @@ Políticas extras: lote mínimo, lote fixo e múltiplo de embalagem.
 node testes/teste_motor.js
 ```
 
+## Acesso
+
+Não há login nem senha: na tela inicial, o botão **Entrar** leva direto ao painel.
+Os dados ficam salvos no próprio navegador (localStorage).
+
 ## Publicar
 
-1. Supabase: criar projeto, rodar `supabase/schema.sql` no SQL Editor, desligar "Confirm email"
-   em Authentication → Providers → Email, e copiar Project URL e anon key para `config.js`.
-2. GitHub Pages: Settings → Pages → Deploy from a branch → `main` / raiz.
+GitHub Pages: Settings → Pages → Deploy from a branch → `main` / raiz.

@@ -4,7 +4,7 @@
   const NOME = 'FluxoMRP';
   const GUIA = 'docs/FluxoMRP_guia_do_usuario.pdf';
   const $app = document.getElementById('app');
-  const S = { usuario: null, dados: null, resultado: null, erroMRP: null, itemMRP: '__todos', filtroOrdens: 'todas', edicao: null };
+  const S = { dados: null, resultado: null, erroMRP: null, itemMRP: '__todos', filtroOrdens: 'todas', edicao: null };
   const LINHAS = [
     ['NB', 'Necessidade bruta'], ['RP', 'Recebimentos programados'], ['EP', 'Estoque projetado (final)'],
     ['NL', 'Necessidade líquida'], ['ROP', 'Recebimento de ordem planejada'], ['LOP', 'Liberação de ordem planejada'],
@@ -65,11 +65,8 @@
 
   function render() {
     const r = rota();
-    if (!S.usuario) {
-      $app.innerHTML = r === 'entrar' || r === 'criar' ? telaLogin(r === 'criar') : telaInicio();
-      return;
-    }
-    if (r === 'inicio' || r === 'entrar' || r === 'criar') { ir('painel'); return; }
+    if (r === 'inicio') { $app.innerHTML = telaInicio(); return; }
+    if (r === 'entrar' || r === 'criar') { ir('painel'); return; }
     const telas = { painel: telaPainel, itens: telaItens, bom: telaBOM, mps: telaMPS, rp: telaRP, mrp: telaMRP, ordens: telaOrdens, ajuda: telaAjuda };
     const f = telas[r] || telaPainel;
     $app.innerHTML = moldura(r, f());
@@ -85,14 +82,15 @@
     };
     return `
     <header class="topo publico"><div class="marca">${logo()}<span>Fluxo<em>MRP</em></span></div>
-      <nav><a class="link-guia" href="${GUIA}" target="_blank" rel="noopener">Guia do usuário (PDF)</a><a class="btn sec" href="#/entrar">Entrar</a><a class="btn" href="#/criar">Criar conta grátis</a></nav></header>
+      <nav><a class="link-guia" href="${GUIA}" target="_blank" rel="noopener">Guia do usuário (PDF)</a><a class="btn" href="#/painel">Entrar</a></nav></header>
     <main class="landing">
       <section class="hero">
         <div>
           <span class="selo-topo"><i></i>MRP · lote a lote · multinível</span>
           <h1>Do plano mestre às <em>ordens planejadas</em>, sem planilha solta.</h1>
           <p class="lead">${NOME} é um micro SaaS de MRP para pequenas e médias indústrias. Você cadastra os itens, a estrutura do produto, a demanda e os recebimentos já programados. O sistema diz o que comprar, o que produzir, quanto e em que semana liberar cada ordem.</p>
-          <div class="acoes"><a class="btn grande" href="#/criar">Começar agora</a><a class="btn sec grande" href="#/entrar">Já tenho conta</a></div>
+          <div class="acoes"><a class="btn grande" href="#/painel">Entrar</a></div>
+          <p class="pequeno">Sem cadastro e sem senha: clique em Entrar e comece a planejar. Os dados ficam salvos neste navegador.</p>
           <p class="pequeno guia-hero">Primeira vez com MRP? Leia o <a href="${GUIA}" target="_blank" rel="noopener">guia do usuário ilustrado (PDF, 16 páginas)</a>.</p>
           <p class="formula-hero"><i>NL</i>(<i>t</i>) <span class="op">=</span> máx(0 ; <i>ES</i> <span class="op">−</span> <i>Disp</i>(<i>t</i>)) &nbsp;·&nbsp; <i>LOP</i>(<i>t</i> <span class="op">−</span> <i>LT</i>) <span class="op">=</span> <i>ROP</i>(<i>t</i>)</p>
         </div>
@@ -148,35 +146,13 @@
     </svg>`;
   }
 
-  function telaLogin(criar) {
-    return `
-    <header class="topo publico"><a class="marca" href="#/inicio">${logo()}<span>Fluxo<em>MRP</em></span></a></header>
-    <main class="login">
-      <div class="login-lado">
-        <span class="selo-topo"><i></i>Planejamento de materiais</span>
-        <h2>Cada número do plano, com a conta que o gerou.</h2>
-        <p>Clique em qualquer célula do registro MRP para ver a fórmula aplicada, com os valores daquela semana. Dúvidas? Veja o <a href="${GUIA}" target="_blank" rel="noopener">guia do usuário (PDF)</a>.</p>
-        <div class="palco">${ilustracao()}</div>
-      </div>
-      <form class="cartao" id="form-login">
-        <h2>${criar ? 'Criar conta' : 'Entrar'}</h2>
-        <label>E-mail<input type="email" name="email" required autocomplete="username"></label>
-        <label>Senha<input type="password" name="senha" required minlength="6" autocomplete="${criar ? 'new-password' : 'current-password'}"></label>
-        <button class="btn grande" type="submit">${criar ? 'Criar conta e entrar' : 'Entrar'}</button>
-        <p class="pequeno">${criar ? 'Já tem conta? <a href="#/entrar">Entrar</a>' : 'Ainda não tem conta? <a href="#/criar">Criar conta</a>'}</p>
-        ${DB.modo === 'local' ? '<p class="aviso">Modo local de teste: os dados ficam só neste navegador.</p>' : ''}
-      </form>
-    </main>`;
-  }
-
   /* ---------- moldura do app ---------- */
   function moldura(r, conteudo) {
     const menu = [['painel', 'Painel'], ['itens', 'Itens'], ['bom', 'Estrutura (BOM)'], ['mps', 'MPS'], ['rp', 'Recebimentos'], ['mrp', 'Rodar MRP'], ['ordens', 'Ordens'], ['ajuda', 'Como usar']];
     const nAtraso = S.resultado ? new Set(S.resultado.atrasos.map(a => a.item)).size : 0;
     return `
     <header class="topo"><a class="marca" href="#/painel">${logo()}<span>Fluxo<em>MRP</em></span></a>
-      <div class="usuario"><span class="empresa">${esc(S.dados.config.empresa || '')}</span><span class="email">${esc(S.usuario.email)}</span>
-      <button class="btn sec peq" data-acao="sair">Sair</button></div></header>
+      <div class="usuario"><span class="empresa">${esc(S.dados.config.empresa || '')}</span><a class="btn sec peq" href="#/inicio">Página inicial</a></div></header>
     <nav class="menu">${menu.map(([k, t]) => `<a href="#/${k}" class="${k === r ? 'ativo' : ''}">${t}${k === 'mrp' && nAtraso ? ` <span class="selo">${nAtraso}</span>` : ''}</a>`).join('')}<a href="${GUIA}" target="_blank" rel="noopener" class="menu-guia">Guia (PDF) ↗</a></nav>
     <main class="conteudo">${conteudo}</main>`;
   }
@@ -216,7 +192,7 @@
         </form></section>
     </div>
     <section class="cartao"><h2>Carregar exemplo</h2>
-      <p class="pequeno">Substitui todos os dados desta conta pelo exemplo do traje do Doutor Destino (15 itens, plano viável).</p>
+      <p class="pequeno">Substitui todos os dados atuais pelo exemplo do traje do Doutor Destino (15 itens, plano viável).</p>
       <div class="exemplos">
         <button class="btn sec" data-acao="exemplo" data-ex="betatech">BetaTech · Traje Doutor Destino</button>
         <button class="btn sec perigo-txt" data-acao="limpar">Apagar todos os dados</button>
@@ -484,11 +460,7 @@
   document.addEventListener('submit', async (e) => {
     const f = e.target; e.preventDefault();
     const v = Object.fromEntries(new FormData(f));
-    if (f.id === 'form-login') {
-      const criar = rota() === 'criar';
-      try { S.usuario = criar ? await DB.criarConta(v.email.trim(), v.senha) : await DB.entrar(v.email.trim(), v.senha); await recarregar(); ir('painel'); }
-      catch (err) { toast(err.message, 'erro'); }
-    } else if (f.id === 'form-config') {
+    if (f.id === 'form-config') {
       const h = Math.max(1, Math.min(52, Math.floor(Number(v.horizonte) || 8)));
       await executar(() => DB.salvarConfig({ horizonte: h, empresa: v.empresa.trim() }), 'Configuração salva.');
     } else if (f.id === 'form-item') {
@@ -541,8 +513,7 @@
     }
     const b = e.target.closest('[data-acao]'); if (!b) return;
     const a = b.dataset.acao;
-    if (a === 'sair') { await DB.sair(); S.usuario = null; S.dados = null; ir('inicio'); render(); }
-    else if (a === 'editar') { S.edicao = { t: b.dataset.t, id: b.dataset.id }; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    if (a === 'editar') { S.edicao = { t: b.dataset.t, id: b.dataset.id }; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     else if (a === 'cancelar') { S.edicao = null; render(); }
     else if (a === 'excluir') {
       const t = b.dataset.t;
@@ -551,7 +522,7 @@
     }
     else if (a === 'exemplo') {
       const ex = EXEMPLOS[b.dataset.ex];
-      if (!(await confirmar('Carregar exemplo?', `Os dados atuais desta conta serão substituídos por: ${ex.nome}.`, 'Carregar'))) return;
+      if (!(await confirmar('Carregar exemplo?', `Os dados atuais serão substituídos por: ${ex.nome}.`, 'Carregar'))) return;
       await executar(() => DB.substituirTudo({
         itens: ex.itens.map(i => ({ ...i })), estrutura: ex.bom.map(x => ({ ...x })),
         mps: ex.mps.map(x => ({ ...x })), recebimentos: ex.rp.map(x => ({ ...x })),
@@ -560,7 +531,7 @@
       S.itemMRP = '__todos';
     }
     else if (a === 'limpar') {
-      if (await confirmar('Apagar todos os dados?', 'Itens, BOM, MPS e recebimentos desta conta serão apagados.', 'Apagar tudo'))
+      if (await confirmar('Apagar todos os dados?', 'Itens, BOM, MPS e recebimentos serão apagados.', 'Apagar tudo'))
         await executar(() => DB.substituirTudo({ itens: [], estrutura: [], mps: [], recebimentos: [], config: S.dados.config }), 'Dados apagados.');
     }
     else if (a === 'imprimir') window.print();
@@ -594,8 +565,7 @@
   /* ---------- início ---------- */
   (async function iniciar() {
     try {
-      S.usuario = await DB.usuarioAtual();
-      if (S.usuario) await recarregar(); else render();
+      await recarregar();
     } catch (e) { $app.innerHTML = `<p class="alerta erro">Erro ao iniciar: ${esc(e.message)}</p>`; }
   })();
 })();
